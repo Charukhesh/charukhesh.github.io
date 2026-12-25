@@ -2,7 +2,7 @@ export interface Publication {
   title: string;
   authors: string;
   venue: string;
-  status: string;
+  status?: string;
 }
 
 export const publications: Publication[] = [
@@ -14,14 +14,7 @@ export const publications: Publication[] = [
   },
   {
     title: "Contractual and resource-aware capacity optimization for hybrid renewable energy systems (HRES) with storage",
-    authors: "Charukhesh Balaji Rakesh, Ranganathan Srinivasan, R. Rengaswamy",
-    venue: "GARI Research Symposium — International Conference on Renewable Energy 2026, Lisbon, Portugal",
-    status: "Oral Presentation"
-  },
-  {
-    title: "Contractual and resource-aware capacity optimization for hybrid renewable energy systems (HRES) with storage",
     authors: "Charukhesh Balaji Rakesh, Ranganathan Srinivasan, Prakash Dandoria, Atul Tomar, R. Rengaswamy",
-    venue: "Applied Energy (Elsevier)",
-    status: "Under review — Extended journal version"
+    venue: "Under review in Applied Energy"
   }
 ];

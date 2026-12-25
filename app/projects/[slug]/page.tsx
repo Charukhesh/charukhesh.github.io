@@ -23,6 +23,12 @@ export function generateStaticParams() {
     }));
 }
 
+/** Each case study gets its own tab title and link preview text. */
+export function generateMetadata({ params }: { params: { slug: string } }) {
+  const project = getProjectBySlug(params.slug);
+  return project ? { title: `${project.title} | Charukhesh B R`, description: project.summary } : {};
+}
+
 export default async function CaseStudyPage({ params }: { params: { slug: string } }) {
   // 1. Validate that the project exists in data/projects.ts
   const project = getProjectBySlug(params.slug);
@@ -44,16 +50,18 @@ export default async function CaseStudyPage({ params }: { params: { slug: string
 
   return (
     <main className="page">
-      <div className="case">
-        <Link href="/projects" className="link">Back to projects</Link>
+      <div className="case narrow">
+        <Link href="/projects" className="more">All work</Link>
 
         <header>
           <h1>{project.title}</h1>
-          <p className="muted">{project.category.join(", ")}</p>
+          <p>{[project.institution, project.advisor].filter(Boolean).join(", ")}</p>
           {project.repo.url && (
-            <a href={project.repo.url} target="_blank" rel="noopener noreferrer" className="btn btn--line">
-              GitHub repository
-            </a>
+            <p className="actions">
+              <a href={project.repo.url} target="_blank" rel="noopener noreferrer" className="more">
+                Code on GitHub
+              </a>
+            </p>
           )}
         </header>
 

@@ -1,0 +1,107 @@
+/* Home page only: a picture stays on screen while its chapters scroll over it. */
+.story { position: relative; --view: calc(100vh - var(--nav)); }
+@supports (height: 100svh) { .story { --view: calc(100svh - var(--nav)); } }
+.story + .story { border-top: 1px solid var(--color-rule); }
+.story__stage { position: sticky; top: var(--nav); height: var(--view); display: flex; flex-direction: column; }
+.stage { position: relative; width: 100%; flex: 1; min-height: 0; }
+.stage canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; }
+.stage__fallback { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px; text-align: center; }
+.story__pause { position: absolute; right: 16px; bottom: 12px; min-width: 56px; min-height: 44px; font-size: 0.8125rem; color: var(--color-muted); }
+.story__pause:hover { color: var(--color-ink); }
+
+/* the steps sit over the stage and let touches and clicks through to it */
+.story__steps { position: relative; margin-top: calc(-1 * var(--view)); pointer-events: none; }
+.step { display: flex; align-items: center; min-height: var(--view); }
+.step__text { width: min(360px, 100%); pointer-events: auto; }
+.step__text h2 { font-size: clamp(1.75rem, 2.6vw, 2.125rem); }
+.step__text p { margin-block: 16px 4px; }
+
+/* a cut-out photo standing on the page, fading out instead of ending in a hard edge */
+.portrait { width: auto; height: clamp(150px, 31vh, 280px); height: clamp(150px, 31svh, 280px); margin: 0 0 8px -14px; -webkit-mask-image: linear-gradient(to bottom, #000 78%, transparent); mask-image: linear-gradient(to bottom, #000 78%, transparent); }
+.step--hero h1 { font-size: clamp(2rem, 3.4vw, 3rem); white-space: nowrap; }
+.step--hero h1 + p { margin-top: 20px; font-size: clamp(1.125rem, 1.6vw, 1.25rem); color: var(--color-ink); }
+.step--hero p + p { margin-top: 12px; }
+
+.results { margin-top: 16px; }
+.results dt { padding-top: 12px; border-top: 1px solid var(--color-rule); font-weight: 600; color: var(--color-ink); }
+.results dd { margin: 4px 0 12px; }
+
+.lead { margin-top: 16px; }
+
+/* below the two stories the words keep the same left edge as above */
+.lower > .lead { max-width: 40rem; }
+.lower > .statement { max-width: 48rem; }
+
+/* world models */
+.world { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; margin-top: 32px; align-items: start; }
+.world p + p { margin-top: 16px; }
+.world h3 { margin-block: 32px 12px; }
+.world figcaption { margin-top: 12px; font-size: 0.875rem; }
+.papers__title { margin-top: 48px; }
+.papers { margin-top: 12px; }
+.papers li { padding-block: 12px; border-top: 1px solid var(--color-rule); font-size: 0.9375rem; }
+.papers a { display: block; margin-block: -6px; padding-block: 6px; color: var(--color-link); }
+.papers a:hover { text-decoration: underline; }
+.papers span { font-size: 0.875rem; }
+
+.jepa { display: block; width: 100%; max-width: 420px; height: auto; margin-inline: auto; }
+.jepa text { font-size: 13px; fill: var(--color-muted); text-anchor: middle; }
+.jepa__card, .jepa__box { fill: #fff; stroke: var(--color-rule); }
+.jepa__box--blue { stroke: var(--color-accent); }
+.jepa__table { stroke: var(--color-rule); stroke-width: 2; }
+.jepa__block { fill: var(--color-ink); }
+.jepa__leaf { fill: var(--color-muted); opacity: 0.35; animation: leaf 3.4s ease-in-out infinite; }
+.jepa__wire { fill: none; stroke: var(--color-rule); stroke-width: 1.5; }
+.jepa__bar { fill: var(--color-ink-2); }
+.jepa__guess { fill: var(--color-accent); transform-box: fill-box; transform-origin: bottom; animation: guess 6s ease-in-out infinite; }
+.jepa__match { fill: none; stroke: var(--color-accent); stroke-width: 1.5; stroke-dasharray: 4 5; animation: match 6s ease-in-out infinite; }
+
+@keyframes leaf { 50% { opacity: 0.08; transform: translate(2px, 1px); } }
+@keyframes guess { 0%, 12% { transform: scaleY(var(--from)); } 55%, 88% { transform: scaleY(1); } 100% { transform: scaleY(var(--from)); } }
+@keyframes match { 0%, 30% { opacity: 0; } 60%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .jepa__leaf, .jepa__guess, .jepa__match { animation: none; } }
+
+@media (max-width: 52rem) {
+  /* phones: the picture takes the top of the screen and the words sit under it */
+  .stage { flex: none; height: 52%; }
+  .story__pause { top: 4px; bottom: auto; right: 8px; }
+  .step { align-items: flex-end; padding-bottom: 56px; }
+  .step__text { width: 100%; padding-top: 16px; background: var(--color-paper); box-shadow: 0 -20px 20px var(--color-paper); }
+  .step__text h2 { font-size: 1.625rem; }
+  .step__text p, .step__text dl { margin-top: 10px; font-size: 1rem; line-height: 1.5; }
+  .portrait { height: clamp(96px, 19svh, 180px); margin: 0 0 4px -8px; }
+  .step--hero h1 { font-size: clamp(1.75rem, 8.4vw, 2.5rem); }
+  .step--hero h1 + p { margin-top: 12px; font-size: 1.0625rem; }
+  .step--hero p + p { margin-top: 8px; font-size: 0.9375rem; }
+  .step--hero { padding-bottom: 44px; }
+  .step--hero .step__text { box-shadow: 0 -8px 8px var(--color-paper); }
+  .world { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+}
+/* small phones, such as an iPhone SE with Safari's bars showing */
+@media (max-width: 52rem) and (max-height: 38rem) and (orientation: portrait) {
+  .stage { height: 46%; }
+  .step { padding-bottom: 36px; }
+  .step--hero { padding-bottom: 28px; }
+  .portrait { height: 92px; margin-bottom: 2px; }
+  .step__text h2 { font-size: 1.375rem; }
+  .step__text p, .step__text dl { margin-top: 8px; font-size: 0.9375rem; line-height: 1.45; }
+  .step--hero h1 + p { font-size: 0.9375rem; }
+  .step--hero p + p { font-size: 0.875rem; }
+  .results dt { padding-top: 8px; }
+  .results dd { margin-bottom: 8px; }
+}
+/* tablets held upright have room for a bigger picture */
+@media (min-width: 40rem) and (max-width: 52rem) and (min-height: 50rem) {
+  .stage { height: 62%; }
+}
+/* short landscape phones: words go beside the picture again */
+@media (max-width: 60rem) and (max-height: 32rem) and (orientation: landscape) {
+  .stage { flex: 1; height: auto; }
+  .step { align-items: center; padding-bottom: 0; }
+  .step__text, .step--hero .step__text { width: min(48%, 360px); box-shadow: none; background: none; }
+  .portrait { display: none; }
+  .step__text h2 { font-size: 1.375rem; }
+  .step__text p, .step__text dl { margin-top: 8px; font-size: 0.875rem; line-height: 1.45; }
+  .results dt { padding-top: 8px; }
+  .results dd { margin-bottom: 8px; }
+}

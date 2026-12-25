@@ -4,9 +4,9 @@ subtitle: "System Identification · Control Theory · Machine Learning"
 badges: ["Algorithmic Research", "Closed-Loop Identification"]
 ---
 
-## Overview
+## The problem
 
-This project introduces a hybrid system identification framework combining Sparse Identification of Nonlinear Dynamics (SINDy) and Recursive Least Squares (RLS). It successfully isolates physical plant dynamics from active controller behavior in tightly coupled closed-loop systems, solving the persistent "Ghost Controller" problem in data driven discovery.
+If you discover a model from data collected while a controller is running, the controller’s behavior gets absorbed into what looks like physics. This is sometimes called the ghost controller problem.
 
 ## Architecture
 
@@ -37,19 +37,10 @@ This project introduces a hybrid system identification framework combining Spars
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-The system uses an inverted pendulum on a cart controlled by LQR. First, implicit SINDy with two-pass Sequential Threshold Ridge Regression is applied to rich open-loop excitation data to discover the sparse structural forms of the inertial equations. Next, the closed-loop force balance is reformulated mathematically. RLS is deployed on the closed-loop data to simultaneously estimate the hidden LQR gains and the true physical cart friction, decoupling the software policy from the hardware physics.
+The test system is an inverted pendulum on a cart, stabilized by LQR. First, implicit SINDy with two-pass sequential threshold ridge regression finds the structure of the equations of motion from open-loop excitation data. Then I rewrite the closed-loop force balance and use Recursive Least Squares to estimate the hidden LQR gains and the true cart friction together.
 
 ## Results
 
-Controller gains converged to true values within seconds with under 4% identification error. The resulting physical model successfully predicted uncontrolled chaotic pendulum motion rather than reproducing ghost controller artifacts.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Control systems, digital twins, mechanical engineering |
-| **Problem** | Conventional sparse discovery algorithms absorb active controller behavior into the learned physical model when trained on closed-loop data. |
-| **How it helps** | Explicitly separating the structural discovery of inertial physics from the parameter estimation of control forces yields highly accurate digital twins. |
-| **Deployment path** | Simulated ODE validation → Physical robotic manipulator identification |
+The controller gains converged to their true values within seconds with under 4% identification error. The resulting model predicted the uncontrolled, chaotic motion of the pendulum correctly.

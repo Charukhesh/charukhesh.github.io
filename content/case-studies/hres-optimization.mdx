@@ -4,9 +4,9 @@ subtitle: "Optimization · Project Finance · Generative Weather Modeling"
 badges: ["Validated in Monte Carlo Simulation", "Industry Collaboration"]
 ---
 
-## Overview
+## The problem
 
-Sizing a Hybrid Renewable Energy System (HRES) is traditionally optimized against levelized cost metrics that ignore strict contractual structures. This creates an efficiency trap where systems appear theoretically optimal but collapse under severe liquidated damages during actual operation. This project introduces a two-stage framework that first embeds commercial financial realities directly into the sizing optimization, and then rigorously stress tests the resulting architectures against thousands of synthetic 15-year meteorological lifespans.
+Hybrid renewable energy systems are usually sized on levelized cost, which ignores the contract they have to meet. A design can look optimal on paper and then pay heavy liquidated damages once it is running. I worked on this with Hero Future Energies.
 
 ## Architecture
 
@@ -37,25 +37,12 @@ Sizing a Hybrid Renewable Energy System (HRES) is traditionally optimized agains
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-The framework is divided into two distinct mathematical stages:
+First, an NSGA-II search sizes the system to maximize unlevered project IRR, with the 15-minute asymmetric PPA penalties, battery degradation limits without foresight and tax shields built into the objective.
 
-**Stage I (Endogenous Sizing):** An NSGA-II evolutionary algorithm directly targets the Unlevered Project IRR. Unlike traditional decoupled models, the solver natively internalizes 15-minute asymmetric time block PPA penalties, zero foresight BESS degradation limits, and multi asset tax shields. 
-
-**Stage II (Probabilistic Resource Simulation):** To evaluate long term tail risks without breaking intrinsic meteorological memory, the framework generates synthetic weather. Solar irradiance is modeled via a Delta-Distribution Gaussian Mixture Model (GMM) to preserve diurnal ramps, while wind speeds utilize Conditional Probabilistic Clustering based on Ward's linkage to capture trend memory. A continuous Monte Carlo simulation evaluates unique 15-year scenarios, terminating only when the resulting downside risk probability distributions achieve a mathematical steady state (Kullback-Leibler Divergence < 0.001).
+Then I stress test the designs on synthetic weather. A Delta-Distribution Gaussian mixture model generates solar irradiance and keeps its daily ramps, and conditional clustering with Ward’s linkage does the same for wind. Each run is a different 15-year history, and the Monte Carlo stops once the downside risk distribution settles (KL divergence below 0.001).
 
 ## Results
 
-When subjected to probabilistic stress testing, deterministic equivalence broke down completely. Three Pareto optimal architectures targeting an 11% baseline IRR revealed profoundly divergent vulnerabilities. 
-
-A tightly fitted Lean architecture with zero excess energy buffer proved highly brittle, accumulating over 1.0 to 1.5 Million USD in unexpected weather driven liquidated damages and compressing its mean IRR to 10.63%. Conversely, an Oversized architecture utilized its massive excess generation buffer as a financial shock absorber, successfully riding out stochastic resource droughts to maintain a highly resilient synthetic mean IRR of 10.98%.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Utility scale renewable energy, independent power producers, project finance |
-| **Problem** | Sizing metrics that optimize for deterministic physical reliability fail to account for massive asymmetric financial penalties during real world operational droughts. |
-| **How it helps** | By mathematically quantifying downside financial vulnerability, developers can properly value excess energy buffers and select architectures based on true commercial survivability. |
-| **Deployment path** | Historical data ingestion → Synthetic multi decade probabilistic expansion → Risk adjusted architectural selection |
+Three Pareto-optimal designs, all targeting an 11% IRR, behaved very differently under this test. The lean design, with no spare energy, built up 1.0 to 1.5 million USD in weather-driven damages and its mean IRR fell to 10.63%. The oversized design used its spare generation to ride out poor weather and kept a mean IRR of 10.98%.

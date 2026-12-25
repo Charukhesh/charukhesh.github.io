@@ -1,40 +1,28 @@
-import SectionHeading from "@/components/SectionHeading";
 import { publications } from "@/data/publications";
 import { profile } from "@/data/profile";
+
+export const metadata = { title: "Publications | Charukhesh B R" };
 
 export default function PublicationsPage() {
   return (
     <main className="page">
-      <div className="container">
-        <SectionHeading title="Publications & achievements" note="Research and recognition" />
-
-        <section>
-          <h2 style={{ marginBottom: "var(--space-xl)" }}>Publications & conferences</h2>
+      <div className="narrow">
+        <h1>Publications</h1>
+        <div className="rows">
           {publications.map((pub, i) => (
-            <article className="row" key={i}>
+            <article key={i}>
               <h3>{pub.title}</h3>
-              <div className="stack">
-                <p>{pub.authors}</p>
-                <p><cite>{pub.venue}</cite></p>
-                <p className="muted">{pub.status}</p>
-              </div>
+              <p style={{ marginTop: 8 }}>{pub.authors}</p>
+              <p>
+                <cite>{pub.venue}</cite>
+              </p>
+              {pub.status && <p className="meta">{pub.status}</p>}
             </article>
           ))}
-          <a className="link" href={profile.links.researchGate} target="_blank" rel="noopener noreferrer">
-            Full profile on ResearchGate
-          </a>
-        </section>
-
-        <section className="section">
-          <h2 style={{ marginBottom: "var(--space-xl)" }}>Key achievements</h2>
-          <ul>
-            {profile.achievements.map((a, i) => (
-              <li className="row" key={i}>
-                <p style={{ gridColumn: "1 / -1" }} className="measure">{a}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
+        </div>
+        <a className="more" href={profile.links.googleScholar} target="_blank" rel="noopener noreferrer">
+          Google Scholar profile
+        </a>
       </div>
     </main>
   );

@@ -2,14 +2,13 @@ export const profile = {
   name: "Charukhesh B R",
   role: "AI/ML Research Engineer",
   statement:
-    "Building intelligent systems at the intersection of robotics, machine learning and engineering from latent-space planners for manipulation to stochastic control for physical assets under uncertainty.",
+    "I build planners for robot manipulation and controllers for physical systems that run under uncertainty.",
   institution: "Indian Institute of Technology Madras",
-  program: "B.Tech Aerospace Engineering + Interdisciplanary M.Tech Data Science, 2027",
+  program: "B.Tech Aerospace Engineering + Interdisciplinary M.Tech Data Science, 2027",
   links: {
     github: "https://github.com/Charukhesh",
     linkedin: "https://www.linkedin.com/in/charu2005/",
-    researchGate: "https://www.researchgate.net/profile/Charukhesh-B-R",
-    resume: "https://drive.google.com/file/d/1z4jhvDK-JpluSoCWFxM32jJbyO8A9KZG/view?usp=sharing"
+    googleScholar: "https://scholar.google.com/citations?user=eKHKuxoAAAAJ&hl=en"
   },
   researchInterests: [
     { label: "Robot Learning", active: true },
@@ -50,22 +49,22 @@ export const profile = {
       program: "Data-Science & AI",
       professor: "Prof. Gitakrishnan R & Prof. Nandan S",
       status: "Ongoing",
-      description: "Conducting tutorials for students and assisting with assignment design, evaluation and question development for exams."
+      description: "I run tutorials and help design and grade assignments and write exam questions."
     },
     {
       course: "Artificial Intelligence in Predictive Maintenance",
       program: "Online M.Tech",
       professor: "Prof. Kallol R",
       status: "Completed",
-      description: "Conducted tutorials and designed exams on system identification, stochastic processes & state estimation in predictive maintenance of systems."
+      description: "I ran tutorials and set exams on system identification, stochastic processes and state estimation for predictive maintenance."
     }
   ],
   achievements: [
-    "Secured 2nd runner-up nationwide in the 2024 James Dyson Challenge by building a 5-stage UV filtration bottle with kinetic charging.",
-    "Developed and deployed drone-based Computer Vision systems for real-time reconnaissance missions with the Indian Army - J&K Rifles.",
-    "Co-founded IIT Madras' SUAS team and led autonomous systems development, securing 1st Globally in Technical Design & Website at SUAS 2026 ($1,250 prize), following an 8th place finish in Technical Design out of 70 international teams in 2025.",
-    "Ranked Top 2% (of 1500 teams) at the 2025 Caterpillar Tech Challenge for developing an ML-based PID gain tuning system.",
-    "Selected for highly competitive international research internship programs: NUS IRIS (Top 1%) and Purdue SURF (Top 3%) globally."
+    "2nd runner-up nationally in the 2024 James Dyson Challenge, for a 5-stage UV filtration bottle with kinetic charging.",
+    "Built and deployed drone computer vision for real-time reconnaissance missions with the Indian Army’s J&K Rifles.",
+    "Co-founded IIT Madras’s SUAS team and led the autonomy work. We placed 1st globally in Technical Design and Website at SUAS 2026 ($1,250 prize), after finishing 8th in Technical Design out of 70 international teams in 2025.",
+    "Top 2% of 1500 teams in the 2025 Caterpillar Tech Challenge, for a machine learning system that tunes PID gains.",
+    "Selected for research internships at NUS (IRIS, top 1%) and Purdue (SURF, top 3%)."
   ],
   positions: [
     "Co-founder, SUAS — IIT Madras' unmanned autonomous vehicle development team",
@@ -73,5 +72,5 @@ export const profile = {
     "Lead, Pravahan/CoCAS — student autonomous UAV development for navigation and delivery"
   ],
   aboutNarrative:
-    "Dual-degree student at IIT Madras (B.Tech Aerospace Engineering + M.Tech Data Science), working across robot learning, generative world models, and stochastic control for physical and energy systems. Current focus is on connecting learned representations — latent world models, language-grounded scene graphs — to classical control and estimation theory, rather than treating them as separate toolkits."
+    "I’m a dual-degree student at IIT Madras, doing a B.Tech in Aerospace Engineering and an M.Tech in Data Science. I work on robot learning, generative world models and stochastic control for physical and energy systems. Right now I’m trying to connect learned representations, like latent world models and language-grounded scene graphs, with classical control and estimation theory instead of treating them as separate toolkits."
 };

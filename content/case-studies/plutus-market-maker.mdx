@@ -4,9 +4,9 @@ subtitle: "Quantitative Finance · Stochastic Calculus · Algorithmic Trading"
 badges: ["Akuna Capital Challenge", "Stochastic Simulation"]
 ---
 
-## Overview
+## The problem
 
-Plutus is an algorithmic market making system developed for the 2026 Akuna Capital Quantitative Trading Challenge. It prices and trades binary event contracts linked to the Fed Funds Rate and private AI company valuations, successfully navigating adversarial simulation stages with continuous bankruptcy constraints.
+I built Plutus for the 2026 Akuna Capital Quantitative Trading Challenge. It prices and trades binary event contracts on the Fed Funds Rate and on private AI company valuations, and it has to stay solvent the whole time.
 
 ## Architecture
 
@@ -37,19 +37,10 @@ Plutus is an algorithmic market making system developed for the 2026 Akuna Capit
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-The system first infers rate betas and sector volatility via covariance analysis of daily log returns. It uses Monte Carlo simulation with a daily memory cache to achieve millisecond scale stochastic pricing during heavy order flow. Fill-or-Kill (FOK) orders are evaluated against variance limits and a Kelly inspired capital utilization penalty. Request-For-Quote (RFQ) sizing is strictly bounded by available capital, and quotes are skewed based on current inventory using an Avellaneda-Stoikov inspired model to enforce continuous rebalancing.
+It estimates rate betas and sector volatility from daily log returns, then prices contracts by Monte Carlo, caching each day’s results so pricing stays fast when orders pile up. Fill-or-kill orders have to pass a variance limit and a Kelly-inspired capital penalty. Quote requests are sized within available capital, and quotes lean against current inventory, in the style of Avellaneda and Stoikov.
 
 ## Results
 
-The system survived all 20 adversarial simulation stages without breaching bankruptcy constraints while keeping capital utilization strictly below the 85% limit.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Quantitative finance, algorithmic trading, market making |
-| **Problem** | Pricing binary options is insufficient alone; a market maker must jointly optimize fair value, inventory risk, toxicity, and solvency under continuous order flow. |
-| **How it helps** | Coupling statistical probability estimation with strict inventory constraints and continuous solvency limits prevents catastrophic capital lockup. |
-| **Deployment path** | Adversarial exchange simulation → Live market connectivity |
+It survived all 20 adversarial simulation stages without going bankrupt and kept capital use below the 85% limit.

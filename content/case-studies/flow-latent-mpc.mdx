@@ -4,25 +4,19 @@ subtitle: "Purdue SURF · Robot Learning · Generative Models"
 badges: ["Validated — Robomimic simulation", "Industrial application"]
 ---
 
-## Overview
+## The problem
 
-Model-free imitation policies for manipulation are fast but brittle under distribution shift, while pixel-space
-world models are expensive to plan through at control frequency. This project builds a planner that generates
-candidate action sequences with a flow-matching policy and verifies them against a compact latent world model
-(V-JEPA) instead of pixels ,  trading dense visual reconstruction for a latent goal-consistency check that is
-cheap enough to run inside a receding-horizon loop.
+Imitation policies for manipulation are fast, but they break when conditions drift from the training data. World models that predict pixels are too expensive to plan with at control speed. My planner has a flow-matching policy propose action sequences and checks them in a compact latent world model, V-JEPA. Comparing goals in latent space is cheap enough to run inside a receding-horizon loop.
 
-## Problem formulation
+## The math
 
-The action generator learns a time-dependent velocity field transporting a noise prior to the action distribution
-conditioned on the current latent state:
+The action generator learns a time-dependent velocity field that carries noise to the action distribution, conditioned on the current latent state:
 
 $$
 \dot{a}_t = v_\theta(a_t, t \mid z_s), \qquad a_0 \sim \mathcal{N}(0, I), \quad a_1 \sim \pi(a \mid z_s)
 $$
 
-At each control step, $N=16$ candidate 7-DoF trajectories are sampled and scored against a predicted latent goal
-$\hat{z}_g$ from the V-JEPA world model, and the receding-horizon plan is re-solved every $H$ steps to bound drift:
+At each control step it samples $N=16$ candidate 7-DoF trajectories, scores each against a predicted latent goal $\hat{z}_g$ from the world model, and solves the plan again every $H$ steps to limit drift:
 
 $$
 a^{*}_{t:t+H} = \arg\min_{a^{(i)}_{t:t+H},\, i=1..N} \; \big\lVert f_\phi\big(z_t, a^{(i)}_{t:t+H}\big) - \hat{z}_g \big\rVert_2^2
@@ -61,44 +55,18 @@ $$
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-**Representation.** The current observation is encoded into a latent state used both to condition the
-flow-matching sampler and as the input to the V-JEPA predictor.
+The current observation is encoded into a latent state. That state conditions the flow-matching sampler and is also the input to the V-JEPA predictor.
 
-**Generation.** A flow-matching model samples a batch of candidate 7D action trajectories per step rather than a
-single mode, preserving multi-modality that diffusion/behavior-cloning baselines tend to average away.
+The sampler draws a batch of 7D action trajectories at every step, so it keeps several different ways of doing the task instead of averaging them away, which diffusion and behavior-cloning baselines tend to do.
 
-**Verification.** Each candidate is rolled forward through the V-JEPA latent dynamics model and scored by distance
-to a predicted latent goal, replacing pixel-space reconstruction loss with a representation that is both cheaper
-and less sensitive to visual nuisance variation.
+Each candidate is rolled forward in the latent dynamics model and scored by its distance to the predicted goal. This is cheaper than reconstructing pixels and less sensitive to irrelevant visual changes.
 
-**Drift control.** Because latent rollouts compound error autoregressively, the plan is executed and re-verified
-over short horizons rather than open-loop for the full episode.
+## Testing
 
-## Experiments
+I tested it on manipulation tasks in Robomimic, comparing short-horizon replanning with longer open-loop rollouts of the same generator and verifier. I haven’t tested it on a physical robot.
 
-Evaluated on manipulation tasks in the Robomimic benchmark suite, comparing short-horizon receding re-planning
-against longer open-loop rollouts of the same generator/verifier pair.
+## What limits it
 
-## Failure modes / limitations
-
-> Latent rollout error compounds with horizon length, this is the reason short-horizon re-planning was necessary
-> rather than optional, and is the main limitation of relying on a learned world model instead of ground-truth
-> simulation.
-
-## Insights
-
-Verifying candidate plans in a learned latent space is only as reliable as the world model's own predictive
-horizon, the practical lesson from this project was that receding-horizon control isn't just a performance
-optimization here, it's what keeps latent-space MPC honest.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Robotics & automation, warehouse/logistics manipulation, manufacturing pick-and-place |
-| **Problem** | Sample-efficient, robust manipulation policies that generalize past narrow demonstration distributions without expensive pixel-space planning at control frequency |
-| **How it helps** | Latent-space verification is cheaper than pixel-space model-based planning, enabling higher-frequency re-planning and better robustness to unmodeled disturbances than open-loop imitation |
-| **Deployment path** | Simulation (Robomimic) → hardware-in-the-loop → real-world manipulation testing (future stages, not yet demonstrated) |
-| **Who cares** | Robotic manipulation teams, industrial automation groups building learned pick-and-place systems |
+Prediction error in the latent rollouts grows with the horizon. That is why replanning over short horizons was necessary, and it is the main cost of relying on a learned world model instead of a ground-truth simulator. The check is only as good as the world model’s own predictions.

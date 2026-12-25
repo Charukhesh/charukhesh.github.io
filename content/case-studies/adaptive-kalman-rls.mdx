@@ -4,9 +4,9 @@ subtitle: "State Estimation · Adaptive Filtering · Signal Processing"
 badges: ["Estimation Theory", "Physics-Informed"]
 ---
 
-## Overview
+## The problem
 
-This Python estimation research project connects adaptive Kalman filter behavior with Recursive Least Squares (RLS) forgetting factor algorithms. It introduces a physics informed Targeted Injection Kalman Filter (TI-KF) to maintain reliable state estimation during severe, unmodeled physical disturbances like an impulsive wall collision.
+A Kalman filter can fail badly when something happens that its model knows nothing about. My test case is a mass on a spring and damper that suddenly hits a wall.
 
 ## Architecture
 
@@ -37,19 +37,12 @@ This Python estimation research project connects adaptive Kalman filter behavior
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-A simulated mass-spring-damper system experiences an unmodeled impulsive wall collision, causing the true velocity to reverse instantaneously. Because position remains continuous while velocity is completely disrupted, a standard Kalman filter fails to adapt. The TI-KF explicitly monitors the innovation sequence using a chi-squared hypothesis test. Upon detecting the collision, it injects massive uncertainty specifically into the velocity state covariance, allowing the filter to briefly discard its faulty dynamic model and trust incoming measurements.
+At the impact the true velocity reverses at once while position stays continuous, and a standard filter does not adapt. I compared it with an adaptive filter that uses a Recursive Least Squares forgetting factor, and with a Targeted Injection Kalman Filter (TI-KF).
+
+The TI-KF watches the innovation sequence with a chi-squared test. When it detects the collision, it adds a large amount of uncertainty to the velocity state only, so for a moment it stops trusting its model and listens to the measurements.
 
 ## Results
 
-The physics informed targeted injection filter recovered substantially faster and exhibited significantly less overshoot compared to both standard and purely mathematical adaptive Kalman filters.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Robotics, aerospace estimation, industrial control |
-| **Problem** | Standard state estimators fail or recover slowly when a system undergoes sudden unmodeled physical events like impacts or mechanical breakages. |
-| **How it helps** | Selectively injecting uncertainty into the specific state variables affected by an event prevents the estimator from falsely trusting an invalid dynamic model. |
-| **Deployment path** | Physics simulation validation → Real time embedded estimation software |
+The TI-KF recovered much faster and overshot far less than both the standard and the adaptive filter, in simulation.

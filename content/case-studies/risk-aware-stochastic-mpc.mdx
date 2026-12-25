@@ -4,9 +4,9 @@ subtitle: "Motion Planning · Nonlinear Control · Probabilistic Safety"
 badges: ["Validated in Simulation", "Hierarchical Planning"]
 ---
 
-## Overview
+## The problem
 
-This project implements a Python based UAV motion planning and control system that replicates and extends the hierarchical planning framework of Bui et al. (2024). The system tightly integrates local perception, occupancy grid mapping, A* global reference planning, and nonlinear Model Predictive Control (MPC) while introducing probabilistic collision risk constraints to handle perception uncertainty dynamically.
+A drone that keeps a fixed safety margin around obstacles is too cautious when its sensors are noisy. I rebuilt the hierarchical planning framework of Bui et al. (2024) in Python and added collision risk limits that respond to how uncertain the detections are.
 
 ## Architecture
 
@@ -37,19 +37,12 @@ This project implements a Python based UAV motion planning and control system th
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-Obstacle detections are modeled with Gaussian uncertainty. Instead of relying on fixed physical margins, a probabilistic chance constraint limits collision risk to approximately 1%. The required clearance margin continuously scales based on the obstacle's spatial uncertainty and the UAV's view geometry. The nonlinear MPC tracks the A* reference path while respecting strict velocity and acceleration constraints, replanning in a receding horizon fashion.
+Local perception feeds an occupancy grid, A* plans a global reference path, and nonlinear MPC tracks it under velocity and acceleration limits, replanning as it goes.
+
+Each obstacle detection is modeled with Gaussian uncertainty. A chance constraint holds collision risk to about 1%, so the clearance the drone needs grows and shrinks with that uncertainty and with its viewing geometry.
 
 ## Results
 
-Achieved 12% lower completion time and 20% lower control effort compared to a conservatively tuned deterministic baseline in simulated corridor navigation with anisotropic sensor noise.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Autonomous drones, aerospace, robotic navigation |
-| **Problem** | Fixed safety margins in deterministic planners are too conservative when sensor noise is high, causing inefficient routing and delayed completion times. |
-| **How it helps** | Dynamically adjusting safety margins based on statistical uncertainty allows tighter trajectory tracking without sacrificing quantifiable safety. |
-| **Deployment path** | Simulated Python environment → Real time C++ formulation → Hardware UAV deployment |
+In simulated corridor navigation with anisotropic sensor noise, it finished 12% sooner and used 20% less control effort than a conservatively tuned deterministic baseline. All of this is in simulation.

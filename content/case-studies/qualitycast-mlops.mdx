@@ -4,9 +4,9 @@ subtitle: "Computer Vision · MLOps · Clean Architecture"
 badges: ["Industrial Systems", "End-to-End Pipeline"]
 ---
 
-## Overview
+## The problem
 
-QualityCast-MLOps is an industrial grade computer vision platform engineered for real time casting defect detection. Rather than acting as a standalone classification script, it implements a comprehensive Machine Learning Operations (MLOps) lifecycle emphasizing reproducibility, strict versioning, and continuous human feedback loops.
+A defect detection model gets worse over time unless something versions the data, watches the model and retrains it. I built the whole loop around the model, for casting defects.
 
 ## Architecture
 
@@ -37,19 +37,10 @@ QualityCast-MLOps is an industrial grade computer vision platform engineered for
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-The platform follows a microservices Clean Architecture deployed entirely locally via Docker Compose. Apache Airflow orchestrates PyTorch training pipelines, while DVC and MLflow handle dataset versioning and experiment tracking. The registered model artifact is served via a high concurrency FastAPI REST endpoint. Factory operators interact through a Streamlit dashboard, submitting visual edge case corrections that are systematically logged to trigger automated retraining pipelines.
+Everything runs locally with Docker Compose. Airflow runs the PyTorch training pipelines, DVC versions the data and MLflow tracks experiments. FastAPI serves the registered model. Operators use a Streamlit dashboard to correct the cases it gets wrong, and those corrections are logged to trigger retraining.
 
 ## Results
 
-Delivered a fully local, no-cloud reproducible infrastructure with strict Pytest validation schemas and Prometheus/Grafana liveness monitoring for real time edge deployments.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Smart manufacturing, industrial automation, quality assurance |
-| **Problem** | Industrial vision models degrade over time without robust pipelines for versioning, edge case retraining, and real time monitoring. |
-| **How it helps** | Unifying orchestration, serving, and human-in-the-loop feedback transforms a static mathematical model into a resilient, adaptive industrial system. |
-| **Deployment path** | Local Docker Compose stack → On-premise factory edge servers |
+The setup is reproducible with no cloud services, with Pytest validation checks and Prometheus and Grafana monitoring.

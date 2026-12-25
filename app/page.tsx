@@ -1,43 +1,45 @@
 import Link from "next/link";
-import HeroSim from "@/components/HeroSim";
-import ResearchMap from "@/components/ResearchMap";
+import Story from "@/components/home/Story";
+import DroneStory from "@/components/home/DroneStory";
+import WorldModels from "@/components/home/WorldModels";
 import { profile } from "@/data/profile";
+import "./home.css";
 
 export default function HomePage() {
   return (
     <main>
-      <section className="hero">
-        <div className="container split">
-          <div>
-            <div className="hero__id">
-              <img src="/photo.jpeg" alt="Charukhesh B R" className="face" width={72} height={72} />
-              <img src="/iitmlogo.png" alt="IIT Madras" width={72} height={72} />
-            </div>
-            <h1>Charukhesh B R</h1>
-            <p className="hero__role">AI / ML research engineer at IIT Madras</p>
-            <p className="hero__statement">{profile.statement}</p>
-            <div className="actions">
-              <Link href="/projects" className="btn btn--primary">View projects</Link>
-              <a className="btn btn--line" href="https://mail.google.com/mail/?view=cm&fs=1&to=ae22b028@smail.iitm.ac.in" target="_blank" rel="noopener noreferrer">Email</a>
-            </div>
-            <div className="links hero__news">
-              <a className="link" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
-              <a className="link" href={profile.links.researchGate} target="_blank" rel="noopener noreferrer">ResearchGate</a>
-              <a className="link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-            </div>
-            <p><Link href="/leadership" className="link">Secured 1st Globally at SUAS 2026!</Link></p>
-          </div>
+      <Story />
+      <DroneStory />
 
-          <HeroSim />
-        </div>
+      <section className="wrap section lower" aria-labelledby="energy-title">
+        <h2 id="energy-title">Energy systems</h2>
+        <p className="lead">
+          My master’s thesis is on controlling energy systems whose risk keeps changing. I also worked with Hero Future
+          Energies on sizing solar, wind and battery plants.
+        </p>
+        <Link className="more" href="/projects/hres-optimization">
+          Sizing study
+        </Link>
       </section>
 
-      <section className="section container" style={{ marginBottom: "var(--section-gap-s)" }}>
-        <h2>Research map</h2>
-        <p className="measure" style={{ marginTop: "var(--space-md)" }}>
-          Work spans learned policies for robotic manipulation, language-grounded planning over structured scene representations, and stochastic control / estimation for physical and financial systems operating under uncertainty.
+      <WorldModels />
+
+      <section className="wrap section lower" aria-labelledby="contact-title">
+        <h2 id="contact-title">Get in touch</h2>
+        <p className="lead">
+          I want to work more on this. If you’d like to discuss it or collaborate with me, please contact me below.
         </p>
-        <ResearchMap />
+        <p className="actions">
+          <a className="btn" href="mailto:ae22b028@smail.iitm.ac.in">
+            ae22b028@smail.iitm.ac.in
+          </a>
+          <a className="more" href={profile.links.github} target="_blank" rel="noopener noreferrer">
+            GitHub
+          </a>
+          <a className="more" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+            LinkedIn
+          </a>
+        </p>
       </section>
     </main>
   );

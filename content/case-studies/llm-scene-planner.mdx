@@ -4,12 +4,9 @@ subtitle: "NUS IRIS · LLM Planning · Computer Vision"
 badges: ["Validated — RoboCasa simulation", "Industrial application"]
 ---
 
-## Overview
+## The problem
 
-Long-horizon manipulation instructions ("clear the counter and load the dishwasher") require grounding language in
-*structure*, not just objects, what's on top of what, what's reachable, what depends on what. This project builds
-hierarchical 3D scene graphs from ground-truth depth scans and uses them as the grounding layer an LLM planner
-reasons over.
+An instruction like “clear the counter and load the dishwasher” needs more than a list of objects. The robot has to know what is on top of what, what it can reach and what depends on what. I build hierarchical 3D scene graphs from ground-truth depth scans and have a language model plan over them.
 
 ## Architecture
 
@@ -37,23 +34,10 @@ reasons over.
   </svg>
 </div>
 
-## Technical approach
+## How it works
 
-Ground-truth depth scans are converted into hierarchical, semantically labeled 3D scene graphs (containment,
-support and spatial-adjacency relations between objects and surfaces). Natural-language instructions are
-decomposed by the LLM planner into sub-goals grounded against nodes in this graph, converting the MobiPi framework
-to operate over graph-structured state rather than flat object lists, and executed step-by-step inside RoboCasa.
+Depth scans become a labeled 3D scene graph that records containment, support and which things are next to each other. The language model breaks an instruction into sub-goals tied to nodes in that graph. I converted the MobiPi framework to work on this graph instead of a flat list of objects, and ran the steps in RoboCasa.
 
 ## Results
 
-Produced spatially consistent multi-step action plans from natural-language instructions, executed autonomously in
-the RoboCasa simulator.
-
-## Industrial application
-
-| | |
-|---|---|
-| **Industry** | Home/service robotics, warehouse automation, logistics |
-| **Problem** | Executing long-horizon, language-specified tasks that require spatial and relational reasoning beyond single-step pick/place |
-| **How it helps** | Structured scene graphs give the planner explicit relational grounding, reducing ambiguity in what "clear the counter" or "load the dishwasher" concretely requires |
-| **Deployment path** | RoboCasa simulation → real depth-sensor pipeline → physical robot deployment (future stages) |
+It produced consistent multi-step plans from natural-language instructions and carried them out on its own in the RoboCasa simulator. It has not been run on a physical robot.

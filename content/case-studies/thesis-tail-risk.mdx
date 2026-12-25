@@ -4,28 +4,20 @@ subtitle: "Ongoing · Stochastic Control · State Estimation"
 badges: ["In progress"]
 ---
 
-## Overview
+## The problem
 
-Physical assets exposed to non-stationary risk (e.g. energy assets under shifting weather/market regimes) need
-controllers that hedge tail outcomes, not just expected cost. This ongoing thesis develops a real-time control loop
-that couples a CVaR-constrained MPC formulation with sequential Bayesian state estimation, so the risk model itself
-adapts as the underlying regime shifts.
+Energy assets face risk that shifts with the weather and the market. I want a controller that guards against the bad tail outcomes as well as the expected cost, and that updates its picture of risk as conditions change.
 
-## Problem formulation
+## The formulation
 
 $$
 \min_{u_{0:T}} \; \mathbb{E}\Big[\sum_{k=0}^{T} c(x_k,u_k)\Big] \quad \text{s.t.} \quad \text{CVaR}_\alpha\big(L(x_{0:T})\big) \le \gamma
 $$
 
-where the latent risk state is tracked online via sequential Bayesian updates as new observations arrive, rather
-than assumed fixed at design time.
+The hidden risk state is tracked online with sequential Bayesian updates as new observations arrive.
 
-## Approach so far
+## Where it stands
 
-Adaptive state-space models with sequential Bayesian inference are used to estimate latent risk states and update
-forecasts, feeding a CVaR-constrained MPC layer that re-solves the control problem as new information arrives.
+I use adaptive state-space models with sequential Bayesian inference to estimate the risk state and update forecasts. These feed a CVaR-constrained MPC layer that solves the control problem again as information comes in.
 
-## Limitations
-
-> This is ongoing thesis work — results, benchmarks and final control formulation are not yet finalized and are
-> intentionally not quantified here.
+This is ongoing work. The results, benchmarks and final control formulation aren’t settled, so I haven’t put numbers here.
