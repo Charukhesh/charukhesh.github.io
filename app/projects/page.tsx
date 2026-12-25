@@ -5,22 +5,20 @@ import SectionHeading from "@/components/SectionHeading";
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen px-6 pb-24 pt-32 sm:pt-40">
-      <div className="mx-auto max-w-wide">
+    <main className="page">
+      <div className="container">
         <SectionHeading title="Selected research & technical projects" note={`${flagshipProjects.length} projects`} />
-        <div>
-          {flagshipProjects.map((p, i) => (
-            <ProjectPanel key={p.slug} project={p} index={i + 1} />
-          ))}
-        </div>
+        {flagshipProjects.map((p) => (
+          <ProjectPanel key={p.slug} project={p} />
+        ))}
 
-        <div className="mt-20">
-          <h3 className="mb-2 font-display text-5xl font-semibold text-[#f2f4f6]">Systems & Algorithms</h3>
-          <p className="mb-6 max-w-wide text-ink-dim">
+        <section className="section">
+          <h2>Systems & algorithms</h2>
+          <p className="measure" style={{ marginBlock: "var(--space-md) var(--space-xl)" }}>
             Supporting work spanning computer vision, sequence modeling, estimation, control and quantitative systems, implemented end-to-end rather than notebook-only.
           </p>
           <AdvancedProjectsToggle projects={advancedProjects} />
-        </div>
+        </section>
       </div>
     </main>
   );

@@ -30,17 +30,17 @@ $$
 
 ## Architecture
 
-<div className="my-4 rounded border border-border-soft bg-panel2 p-4.5">
-  <svg viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" fontFamily="IBM Plex Mono" fontSize="12" className="block h-auto w-full">
-    <g fill="none" stroke="#3a4048" strokeWidth="1.3">
+<div className="diagram">
+  <svg role="img" aria-label="Architecture diagram" viewBox="0 0 900 190" xmlns="http://www.w3.org/2000/svg" fontSize="12" className="block h-auto w-full">
+    <g fill="none" stroke="var(--color-rule-2)" strokeWidth="1.3">
       <rect x="20" y="60" width="130" height="70" rx="3" />
       <rect x="200" y="60" width="150" height="70" rx="3" />
-      <rect x="400" y="20" width="160" height="70" rx="3" stroke="#d7a24a" />
-      <rect x="400" y="110" width="160" height="70" rx="3" stroke="#5fb8b0" />
+      <rect x="400" y="20" width="160" height="70" rx="3" stroke="var(--viz-pick)" />
+      <rect x="400" y="110" width="160" height="70" rx="3" stroke="var(--viz-data)" />
       <rect x="610" y="60" width="150" height="70" rx="3" />
       <rect x="810" y="60" width="70" height="70" rx="3" />
     </g>
-    <g stroke="#5a6068" strokeWidth="1.2">
+    <g stroke="var(--color-muted)" strokeWidth="1.2">
       <line x1="150" y1="95" x2="198" y2="95" />
       <line x1="350" y1="80" x2="398" y2="55" />
       <line x1="350" y1="110" x2="398" y2="140" />
@@ -48,16 +48,16 @@ $$
       <line x1="560" y1="140" x2="608" y2="100" />
       <line x1="760" y1="95" x2="808" y2="95" />
     </g>
-    <text x="35" y="100" fill="#dde2e7">Observation</text>
-    <text x="215" y="90" fill="#dde2e7">Encoder</text>
-    <text x="215" y="105" fill="#767f8b">z_s</text>
-    <text x="415" y="50" fill="#d7a24a">Flow Matching</text>
-    <text x="415" y="65" fill="#767f8b">candidate actions</text>
-    <text x="415" y="140" fill="#5fb8b0">V-JEPA world model</text>
-    <text x="415" y="155" fill="#767f8b">latent goal ẑ_g</text>
-    <text x="625" y="90" fill="#dde2e7">Flow-Latent MPC</text>
-    <text x="625" y="105" fill="#767f8b">verify + select</text>
-    <text x="825" y="100" fill="#dde2e7">Robot</text>
+    <text x="35" y="100" fill="var(--color-ink)">Observation</text>
+    <text x="215" y="90" fill="var(--color-ink)">Encoder</text>
+    <text x="215" y="105" fill="var(--color-muted)">z_s</text>
+    <text x="415" y="50" fill="var(--viz-pick)">Flow Matching</text>
+    <text x="415" y="65" fill="var(--color-muted)">candidate actions</text>
+    <text x="415" y="140" fill="var(--viz-data)">V-JEPA world model</text>
+    <text x="415" y="155" fill="var(--color-muted)">latent goal ẑ_g</text>
+    <text x="625" y="90" fill="var(--color-ink)">Flow-Latent MPC</text>
+    <text x="625" y="105" fill="var(--color-muted)">verify + select</text>
+    <text x="825" y="100" fill="var(--color-ink)">Robot</text>
   </svg>
 </div>
 

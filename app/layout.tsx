@@ -2,8 +2,9 @@ import "./globals.css";
 import type { Metadata } from "next";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import BackgroundFlow from "@/components/BackgroundFlow"; // 👈 Import the new component
-import CanvasFlowField from "@/components/BackgroundFlow";
+import { Geologica } from "next/font/google";
+
+const geologica = Geologica({ subsets: ["latin"], axes: ["SHRP"], display: "swap", variable: "--font-geo" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://charukhesh.github.io"),
@@ -37,12 +38,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="scroll-smooth">
-      <body className="bg-bg text-ink antialiased selection:bg-accent/30 selection:text-accent">
-        
-        {/* 👉 ADD THE BACKGROUND SIMULATION HERE 👈 */}
-        <BackgroundFlow/>
-
+    <html lang="en" className={geologica.variable}>
+      <body>
         <Nav />
         {children}
         <Footer />

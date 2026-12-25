@@ -10,30 +10,30 @@ This Python estimation research project connects adaptive Kalman filter behavior
 
 ## Architecture
 
-<div className="my-4 rounded border border-border-soft bg-panel2 p-4.5">
-  <svg viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" fontFamily="IBM Plex Mono" fontSize="12" className="block h-auto w-full">
-    <g fill="none" stroke="#3a4048" strokeWidth="1.3">
+<div className="diagram">
+  <svg role="img" aria-label="Architecture diagram" viewBox="0 0 900 160" xmlns="http://www.w3.org/2000/svg" fontSize="12" className="block h-auto w-full">
+    <g fill="none" stroke="var(--color-rule-2)" strokeWidth="1.3">
       <rect x="20" y="45" width="160" height="70" rx="3" />
-      <rect x="210" y="45" width="180" height="70" rx="3" stroke="#5fb8b0" />
-      <rect x="420" y="45" width="190" height="70" rx="3" stroke="#d7a24a" />
+      <rect x="210" y="45" width="180" height="70" rx="3" stroke="var(--viz-data)" />
+      <rect x="420" y="45" width="190" height="70" rx="3" stroke="var(--viz-pick)" />
       <rect x="640" y="45" width="160" height="70" rx="3" />
     </g>
-    <g stroke="#5a6068" strokeWidth="1.2">
+    <g stroke="var(--color-muted)" strokeWidth="1.2">
       <line x1="180" y1="80" x2="208" y2="80" />
       <line x1="390" y1="80" x2="418" y2="80" />
       <line x1="610" y1="80" x2="638" y2="80" />
     </g>
-    <text x="35" y="75" fill="#dde2e7">Predicted state</text>
-    <text x="35" y="90" fill="#767f8b">Fixed covariance</text>
+    <text x="35" y="75" fill="var(--color-ink)">Predicted state</text>
+    <text x="35" y="90" fill="var(--color-muted)">Fixed covariance</text>
     
-    <text x="225" y="75" fill="#5fb8b0">Chi-Squared Test</text>
-    <text x="225" y="90" fill="#5fb8b0">Innovation spike</text>
+    <text x="225" y="75" fill="var(--viz-data)">Chi-Squared Test</text>
+    <text x="225" y="90" fill="var(--viz-data)">Innovation spike</text>
     
-    <text x="435" y="75" fill="#d7a24a">Targeted Inject</text>
-    <text x="435" y="90" fill="#767f8b">Velocity uncertainty</text>
+    <text x="435" y="75" fill="var(--viz-pick)">Targeted Inject</text>
+    <text x="435" y="90" fill="var(--color-muted)">Velocity uncertainty</text>
     
-    <text x="655" y="75" fill="#dde2e7">State estimate</text>
-    <text x="655" y="90" fill="#767f8b">Rapid recovery</text>
+    <text x="655" y="75" fill="var(--color-ink)">State estimate</text>
+    <text x="655" y="90" fill="var(--color-muted)">Rapid recovery</text>
   </svg>
 </div>
 

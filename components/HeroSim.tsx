@@ -1,9 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export default function HeroSim() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [paused, setPaused] = useState(false);
+  const pausedRef = useRef(false);
+  pausedRef.current = paused;
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -11,13 +14,19 @@ export default function HeroSim() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    const css = getComputedStyle(canvas);
+    const token = (name: string) => css.getPropertyValue(name).trim();
+    const fontFamily = css.fontFamily;
+
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let width = 0;
     let height = 0;
     let dpr = Math.min(window.devicePixelRatio || 1, 2);
 
+    let drawn = false;
     function resize() {
+      drawn = false;
       const rect = canvas!.getBoundingClientRect();
       width = rect.width;
       height = rect.height;
@@ -218,20 +227,28 @@ export default function HeroSim() {
     }
 
     function drawGrid() {
-      ctx!.strokeStyle = "#1c212a";
-      ctx!.lineWidth = 1;
-      const gap = 46;
-      for (let x = 0; x < width; x += gap) {
-        ctx!.beginPath();
-        ctx!.moveTo(x, 0); ctx!.lineTo(x, height); ctx!.stroke();
+      ctx!.fillStyle = token("--point-lo");
+      const gap = 28;
+      for (let x = gap / 2; x < width; x += gap) {
+        for (let y = gap / 2; y < height; y += gap) {
+          const edge = Math.hypot((x - width / 2) / width, (y - height / 2) / height);
+          ctx!.globalAlpha = Math.max(0, 1 - edge * 1.6);
+          ctx!.fillRect(x, y, 2, 2);
+        }
       }
-      for (let y = 0; y < height; y += gap) {
-        ctx!.beginPath();
-        ctx!.moveTo(0, y); ctx!.lineTo(width, y); ctx!.stroke();
-      }
+      ctx!.globalAlpha = 1;
     }
 
+    let onScreen = true;
+    const io = new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; });
+    io.observe(canvas);
+
     function frame() {
+      // Always paint one frame after a resize, so a paused or off-screen canvas is never blank.
+      if (drawn && (pausedRef.current || !onScreen)) {
+        raf = requestAnimationFrame(frame);
+        return;
+      }
       ctx!.clearRect(0, 0, width, height);
       drawGrid();
 
@@ -287,7 +304,7 @@ export default function HeroSim() {
         if (i === 0) ctx!.moveTo(p.x, p.y);
         else ctx!.lineTo(p.x, p.y);
       });
-      ctx!.strokeStyle = "#d7a24a";
+      ctx!.strokeStyle = token("--color-accent");
       ctx!.lineWidth = 2;
       ctx!.stroke();
 
@@ -331,12 +348,13 @@ export default function HeroSim() {
       drawSpiderman(agent.x, agent.y, moveAngle, 12);
 
       // 7. Telemetry Labels
-      ctx!.fillStyle = "#767f8b";
-      ctx!.font = "10px 'IBM Plex Mono', monospace";
+      ctx!.fillStyle = token("--color-muted");
+      ctx!.font = `12px ${fontFamily}`;
       ctx!.fillText(`v=[${agent.vx.toFixed(1)}, ${agent.vy.toFixed(1)}]`, agent.x + 22, agent.y - 18);
       ctx!.fillText(`cov: ${(covariance).toFixed(1)}`, agent.x + 22, agent.y - 6);
       
       t += 0.016; 
+      drawn = true;
       raf = requestAnimationFrame(frame);
     }
 
@@ -351,6 +369,7 @@ export default function HeroSim() {
 
     return () => {
       cancelAnimationFrame(raf);
+      io.disconnect();
       window.removeEventListener("resize", resize);
       canvas.removeEventListener("mousemove", onMove);
       canvas.removeEventListener("mousedown", onClick);
@@ -358,17 +377,16 @@ export default function HeroSim() {
   }, []);
 
   return (
-    // Updated aspect ratio to `aspect-video` (16:9) to make it much wider horizontally
-    <div className="relative aspect-[5/4] w-full min-h-[350px] sm:min-h-[420px] overflow-hidden rounded-lg border border-border-soft bg-panel2 group cursor-crosshair">
-      <canvas ref={canvasRef} className="block h-full w-full" />
-      
-      <div className="pointer-events-none absolute bottom-3 left-3 font-mono text-[10px] uppercase tracking-wider text-muted">
-        Spiderman chasing Batman · MPC SIMULATION
+    <figure className="sim">
+      <div className="ticks">
+        <canvas ref={canvasRef} role="img" aria-label="Model predictive control simulation of Spiderman chasing Batman, who follows the pointer" />
       </div>
-      
-      <div className="pointer-events-none absolute top-3 right-3 font-mono text-[10px] tracking-wider text-accent opacity-0 transition-opacity duration-500 group-hover:opacity-80">
-        [ CLICK TO APPLY IMPULSE ]
-      </div>
-    </div>
+      <figcaption>
+        <span>Spiderman chasing Batman, an MPC simulation. Click to apply an impulse.</span>
+        <button type="button" className="btn btn--line" aria-pressed={paused} onClick={() => setPaused((v) => !v)}>
+          {paused ? "Play" : "Pause"}
+        </button>
+      </figcaption>
+    </figure>
   );
 }
